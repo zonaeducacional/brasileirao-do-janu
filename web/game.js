@@ -22,9 +22,9 @@ let careerBeforeFriendly;
 let choosingClub = false;
 
 try {
-  game = JSON.parse(localStorage.getItem(saveKey));
   sound.checked = localStorage.getItem("banco-sound") !== "off";
   volume.value = localStorage.getItem("banco-volume") ?? "65";
+  game = JSON.parse(localStorage.getItem(saveKey));
 } catch {
   message.textContent = "O armazenamento local está indisponível.";
 }
