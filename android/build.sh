@@ -25,5 +25,5 @@ fi
 "$tools/apksigner" sign --ks "$key" --ks-pass pass:android --ks-key-alias preview \
     --out dist/brasileirao-ddo-janu.apk build/aligned.apk
 "$tools/apksigner" verify dist/brasileirao-ddo-janu.apk
-(cd web && zip -q ../dist/brasileirao-ddo-janu-computador.zip index.html style.css league.js game.js ba-vi.gif audio/*.mp3)
+(cd web && zip -q -FS ../dist/brasileirao-ddo-janu-computador.zip index.html style.css league.js game.js ba-vi.gif audio/*.mp3)
 python3 scripts/standalone.py

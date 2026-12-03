@@ -76,6 +76,23 @@ function rivalGoals(random, home) {
   return Array.from({length: 5}, () => Number(random() < (home ? 0.29 : 0.23))).reduce((total, goal) => total + goal, 0);
 }
 
+const misses = [
+  [
+    "bate cruzado. A bola passa raspando!",
+    "arranca pela ponta e cruza. A zaga corta!",
+    "chuta de primeira. O goleiro espalma!",
+    "arrisca de fora da área. A bola passa por cima!",
+    "entra na área e finaliza. A bola bate na trave e sai!",
+  ],
+  [
+    "recebe na área e cabeceia para fora!",
+    "avança pelo meio. O goleiro sai e fica com a bola!",
+    "bate firme. A zaga trava o chute!",
+    "tenta encobrir o goleiro. A bola sai pela linha de fundo!",
+    "chuta no canto. O goleiro desvia para escanteio!",
+  ],
+];
+
 function playHalf(game, random = Math.random, onEvent = () => {}) {
   const first = game.phase === "pre";
   if (!first && game.phase !== "interval") return [];
@@ -85,12 +102,6 @@ function playHalf(game, random = Math.random, onEvent = () => {}) {
   const strength = players.reduce((total, player) => total + (player.quality + player.energy) / 2, 0) / players.length;
   const audio = first ? [...(pair.every(id => id < 2) ? ["bavi"] : []), "inicio"] : ["segundo"];
   const instruction = game.instruction ?? 0;
-  const misses = [
-    ["bate cruzado. A bola passa raspando!", "arranca pela ponta e cruza. A zaga corta!",
-      "chuta de primeira. O goleiro espalma!", "cobra de fora da área. Passou por cima!"],
-    ["recebe na área e cabeceia para fora!", "avança pelo meio. O goleiro sai e fica com a bola!",
-      "bate firme. A zaga trava!", "tenta encobrir o goleiro. A bola sai pela linha de fundo!"],
-  ];
   let ownChances = 0;
   let rivalMissed = false;
   for (const [slot, minute] of [9, 17, 26, 36, 43].entries()) {
@@ -115,9 +126,10 @@ function playHalf(game, random = Math.random, onEvent = () => {}) {
     if (goal) game.score[side]++;
     const club = pair[side];
     const clock = minute + (first ? 0 : 45);
-    const variation = (slot + game.round) % 4;
-    const log = `${clock}′ · ${clubs[club]} ${goal ? "marca! A torcida explode!" : misses[Number(!first)][variation]}`;
-    const clip = goal ? `gol-${club}` : log.includes("goleiro") ? "defesa" : "chance";
+    const half = Number(!first);
+    const variation = (slot + game.round) % misses[half].length;
+    const log = `${clock}′ · ${clubs[club]} ${goal ? "marca! A torcida explode!" : misses[half][variation]}`;
+    const clip = goal ? `gol-${club}` : `lance-${half}-${variation}`;
     game.logs.push(log);
     audio.push(clip);
     onEvent({clock, log, clip, score: [...game.score], goal});
@@ -165,5 +177,5 @@ function signPlayer(game, role) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = {clubs, rounds, newGame, fixture, playHalf, nextRound, standings, signPlayer};
+  module.exports = {clubs, misses, rounds, newGame, fixture, playHalf, nextRound, standings, signPlayer};
 }

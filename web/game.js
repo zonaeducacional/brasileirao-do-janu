@@ -23,7 +23,7 @@ let choosingClub = false;
 
 try {
   game = JSON.parse(localStorage.getItem(saveKey));
-  sound.checked = localStorage.getItem("banco-sound") === "on";
+  sound.checked = localStorage.getItem("banco-sound") !== "off";
   volume.value = localStorage.getItem("banco-volume") ?? "65";
 } catch {
   message.textContent = "O armazenamento local está indisponível.";
@@ -100,7 +100,7 @@ function playClip() {
   audio.play().catch(() => {
     if (audioRun === run) {
       stopAudio();
-      message.textContent = "O áudio não pôde tocar. Ative o som e use Ouvir teste.";
+      message.textContent = "O áudio da partida não pôde tocar neste dispositivo.";
     }
   });
 }
@@ -126,14 +126,6 @@ sound.addEventListener("change", () => {
 volume.addEventListener("input", () => {
   updateAudioVolume();
   try { localStorage.setItem("banco-volume", volume.value); } catch {}
-});
-document.querySelector("#sound-test").addEventListener("click", () => {
-  sound.checked = true;
-  sound.dispatchEvent(new Event("change"));
-  if (!finishPlayback) {
-    theme.pause();
-    narrate(["inicio"]);
-  }
 });
 
 function showHalf() {
