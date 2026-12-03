@@ -7,8 +7,9 @@ tools="$sdk/build-tools/35.0.0"
 platform="$sdk/platforms/android-36/android.jar"
 mkdir -p build/classes build/dex dist
 
+"$tools/aapt2" compile --dir android/res -o build/compiled-resources.zip
 "$tools/aapt2" link -I "$platform" --manifest android/AndroidManifest.xml \
-    -A web -o build/resources.apk
+    -A web -o build/resources.apk build/compiled-resources.zip
 javac --release 8 -classpath "$platform" -d build/classes android/GameActivity.java
 "$tools/d8" --min-api 23 --lib "$platform" --output build/dex \
     build/classes/br/sergio/brasileiraodebanco/GameActivity.class

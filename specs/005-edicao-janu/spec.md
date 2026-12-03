@@ -7,3 +7,5 @@
 - Preservar as carreiras da versão anterior usando o mesmo identificador de aplicativo e a mesma chave de armazenamento.
 
 - Centralizar o GIF do Ba-Vi no cabeçalho em telas móveis sem cortar a imagem.
+
+- O APK exibe um ícone próprio na tela inicial, com bola dourada em fundo verde. Usa um ícone adaptativo a partir do Android 8 e uma versão compatível com Android 6 e 7.
