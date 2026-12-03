@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143e36">
+<title>Brasileirão do Janu</title>
+<link rel="stylesheet" href="style.css">
+<script src="league.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<header><div class="wrap"><strong>Brasileirão do Janu</strong><span>Série A · 2025</span></div></header>
+<main class="wrap">
+<section class="hero">
+<div>
+<h1>Brasileirão do Janu</h1>
+<p class="dedication">Um presente de fim de ano do Professor Sérgio Araújo.</p>
+<p id="subtitle">Escolha seu clube e assuma o banco.</p>
+</div>
+<img class="hero-image" src="ba-vi.gif" width="640" height="360" alt="Jogadores do Bahia e do Vitória disputando a bola.">
+</section>
+<details class="card sound-settings" open><summary>Áudio da partida e tema</summary>
+<div class="sound-panel">
+<label><input id="sound" type="checkbox"> Narração e torcida</label>
+<label>Volume <input id="volume" type="range" min="0" max="100" value="65"></label>
+<button id="sound-test" class="secondary">Ouvir teste</button>
+<button id="theme" class="secondary" type="button" aria-pressed="false">Ouvir tema do Canal 100</button>
+</div>
+</details>
+<p id="message" role="status"></p>
+<div id="board"></div>
+</main>
+</body>
+</html>

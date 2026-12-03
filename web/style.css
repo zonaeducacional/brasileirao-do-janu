@@ -1,0 +1,70 @@
+:root{color-scheme:light;font-family:system-ui,sans-serif;background:#f0f3ee;color:#132d28}
+*{box-sizing:border-box}
+body{margin:0}
+.wrap{width:min(100% - 32px,1120px);margin:auto}
+header{border-bottom:1px solid #ced9d1;background:#143e36;color:#fff}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}
+ .muted{color:#49645c;font-size:.9rem}
+.hero{padding:28px 26px;margin:20px 0;border-radius:14px;background:#143e36;color:#fff;border:1px solid #285148}
+.hero p{margin:8px 0}
+.tag{font-size:.72rem;font-weight:800;letter-spacing:.13em;color:#245748}
+h1{margin:0;font-size:clamp(2rem,5.5vw,3.9rem);line-height:1}
+h2{margin:0 0 12px;font-size:1.2rem}
+.card{border:1px solid #ced9d1;border-radius:12px;background:#fff;padding:18px;margin-bottom:16px}
+.grid,.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+button,select{font:inherit;border:1px solid #78968b;border-radius:9px;padding:10px 12px;min-height:44px}
+button{cursor:pointer;font-weight:750;background:#f3ca58;color:#13271b}
+button.secondary{background:#e2ede6;color:#132d28}
+button.club{text-align:left;min-height:80px;background:#233f70;color:white}
+button.club.vitoria{background:#6d2933}
+button:focus-visible,select:focus-visible{outline:3px solid #287858;outline-offset:3px}
+select{width:100%;background:#fff;color:#132d28;margin:5px 0 12px}
+label{display:block}
+.score{font-size:clamp(1.3rem,5vw,2.2rem);font-weight:800;text-align:center;margin:8px 0}
+ul,ol{padding-left:20px}
+li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 4px;border-bottom:1px solid #ced9d1}
+th:not(:first-child),td:not(:first-child){text-align:right}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr;gap:0}.hero{padding:24px 16px}header span{font-size:.75rem}}
+.club-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.sound-panel{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+.sound-panel label{display:inline-flex;align-items:center;gap:6px}
+.roster{padding-left:23px}
+.roster select{margin-bottom:4px}
+summary{font-weight:750;cursor:pointer}
+.selected{color:#f3ca58;background:#e2ede6}
+button:disabled{opacity:.55;cursor:default}
+#message:empty{display:none}
+.guidance{border-left:3px solid #f3ca58;padding-left:12px;line-height:1.5}
+.tactic-help{margin:0 0 14px}
+.match-clock{color:#f3ca58;font-weight:800;font-variant-numeric:tabular-nums}
+.match-log:empty::before{content:"Os lances aparecem quando a bola rolar.";color:#49645c}
+.match-log li:first-child{color:#f3ca58;font-weight:750}
+[hidden]{display:none!important}
+.club-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.club-nav button{padding:8px 4px}
+.club-nav button[aria-current]{color:#143e36;background:#f3ca58}
+.club-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.club-stats div{background:#f0f3ee;border-radius:10px;padding:10px}
+.club-stats dt{color:#49645c;font-size:.8rem}
+.club-stats dd{font-size:clamp(.95rem,3vw,1.4rem);margin:4px 0 0;font-weight:800}
+.calendar th,.calendar td{text-align:left}
+
+header span{color:#dbebe3;font-size:.85rem}
+.hero .dedication{color:#ffe595;font-weight:700}
+.hero #subtitle{color:#e0efe6;margin-top:16px}
+.sound-settings summary{color:#174639}
+.sound-settings[open] summary{margin-bottom:12px}
+.club-nav button[aria-current]{background:#143e36;color:#fff;border-color:#143e36}
+.club-stats div{border-top:3px solid #40856a}
+.match-log li:first-child,.selected{color:#174639}
+thead th{background:#eef4ef;color:#245748}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,38%);align-items:center;gap:24px}
+.hero-image{display:block;width:100%;height:auto;max-width:430px;border-radius:10px;justify-self:end}
+@media(max-width:650px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:12px}
+  .hero-image{max-width:320px;justify-self:center}
+}
